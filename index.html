@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>qUIERES SER MI SAN VALENTIN</title>
+
+<style>
+body{
+margin:0;
+background:#ee8484;
+font-family: Arial, sans-serif;
+overflow:hidden;
+}
+
+.container{
+display:flex;
+height:100vh;
+align-items:center;
+justify-content:space-around;
+}
+
+.text{
+width:40%;
+font-size:22px;
+line-height:35px;
+}
+
+#typed{
+white-space:pre-line;
+}
+
+.tree{
+position:relative;
+width:300px;
+height:400px;
+}
+
+.trunk{
+position:absolute;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:40px;
+height:150px;
+background:brown;
+}
+
+.heart{
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+transform:rotate(45deg);
+opacity:0;
+animation:fadeIn 0.5s forwards;
+}
+
+.heart::before,
+.heart::after{
+content:"";
+position:absolute;
+width:20px;
+height:20px;
+background:red;
+border-radius:50%;
+}
+
+.heart::before{
+top:-10px;
+left:0;
+}
+
+.heart::after{
+left:-10px;
+top:0;
+}
+
+@keyframes fadeIn{
+to{ opacity:1; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="text">
+<div id="typed"></div>
+<br>
+<div id="counter"></div>
+</div>
+
+<div class="tree" id="tree">
+<div class="trunk"></div>
+</div>
+
+</div>
+
+<script>
+
+let message = `Para mi negrita preciosa: ❤❤❤
+
+Si pudiera elegir un lugar seguro, sería a tu lado.
+
+Cuanto más tiempo estoy contigo más te amo.
+
+— ¿Quieres ser mi San Valentin? ❤❤❤
+`;
+
+let i = 0;
+let speed = 50;
+
+function typeWriter(){
+if(i < message.length){
+document.getElementById("typed").innerHTML += message.charAt(i);
+i++;
+setTimeout(typeWriter, speed);
+}
+}
+
+typeWriter();
+
+
+// CORAZONES
+let tree = document.getElementById("tree");
+
+function createHeart(){
+let heart = document.createElement("div");
+heart.className = "heart";
+
+heart.style.left = Math.random()*250 + "px";
+heart.style.top = Math.random()*200 + "px";
+
+tree.appendChild(heart);
+}
+
+let totalHearts = 80;
+let count = 0;
+
+let interval = setInterval(()=>{
+createHeart();
+count++;
+if(count >= totalHearts){
+clearInterval(interval);
+}
+},150);
+
+
+// CONTADOR DE TIEMPO
+let startDate = new Date("2024-09-16T00:00:00"); // CAMBIA ESTA FECHA
+
+function updateCounter(){
+let now = new Date();
+let diff = now - startDate;
+
+let days = Math.floor(diff / (1000*60*60*24));
+let hours = Math.floor(diff / (1000*60*60) % 24);
+let minutes = Math.floor(diff / (1000*60) % 60);
+let seconds = Math.floor(diff / 1000 % 60);
+
+document.getElementById("counter").innerHTML =
+"Nuestra historia comenzo hace...<br><b>" +
+days+" días "+hours+" horas "+
+minutes+" minutos "+seconds+" segundos</b>";
+}
+
+setInterval(updateCounter,1000);
+
+</script>
+
+</body>
+</html>
